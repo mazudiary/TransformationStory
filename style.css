@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Georgia", serif; /* More elegant font */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #2c1810 0%,
+    #1a0f0a 50%,
+    #0d1117 100%
+  ); /* Romantic dark gradient */
+  color: #f8f8f2; /* Soft white */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.container {
+  position: relative;
+  width: 80vw; /* Adjust width as needed */
+  max-width: 900px;
+  height: 70vh; /* Set a fixed height */
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.5); /* Pinkish glow */
+  border: 2px solid rgba(255, 215, 0, 0.2); /* Subtle gold border */
+  animation: fadeInUp 1.5s ease-out; /* Eye-catching entrance */
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 2s ease-in-out, transform 2s ease-in-out; /* Smoother, longer transition */
+  transform: scale(1.05); /* Subtle zoom effect */
+}
+
+.image-wrapper.active {
+  opacity: 1; /* Visible when active */
+  transform: scale(1); /* Normal scale when active */
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ensures the image covers the area */
+  display: block;
+  filter: brightness(1.1) contrast(1.05) saturate(1.2); /* Enhance colors for beauty */
+}
+
+.overlay-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8),
+    rgba(0, 0, 0, 0.2),
+    transparent
+  );
+  color: #f8f8f2;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); /* Text shadow for depth */
+}
+
+.overlay-text h1 {
+  margin-bottom: 10px;
+  font-size: 2em;
+  font-weight: bold;
+  color: #ffd700; /* Gold color for headings */
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); /* Glowing effect */
+}
+
+.overlay-text p {
+  font-size: 1.1em;
+  line-height: 1.4;
+  color: #e0e0e0;
+}
+
+/* Button Styling */
+#transitionButton {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff69b4, #ffb6c1); /* Pink gradient */
+  color: #ffffff;
+  border: 2px solid #ffd700; /* Gold border */
+  border-radius: 25px; /* More rounded for cuteness */
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10; /* Ensures button is on top of images */
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4); /* Pink glow */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#transitionButton:hover {
+  background: linear-gradient(45deg, #ffb6c1, #ff69b4); /* Reverse gradient */
+  transform: translateX(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6); /* Brighter glow */
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .container {
+    width: 90vw;
+    height: 80vh;
+    border-radius: 15px;
+  }
+
+  .overlay-text {
+    padding: 15px;
+  }
+
+  .overlay-text h1 {
+    font-size: 1.5em;
+  }
+
+  .overlay-text p {
+    font-size: 1em;
+  }
+
+  #transitionButton {
+    padding: 10px 20px;
+    font-size: 1em;
+    bottom: 15px;
+    border-radius: 20px;
+  }
+}
+
+/* Larger screens (tablets and desktops) */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    height: 75vh;
+  }
+
+  .overlay-text h1 {
+    font-size: 2.5em;
+  }
+
+  .overlay-text p {
+    font-size: 1.3em;
+  }
+
+  #transitionButton {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 30px;
+  }
+}
